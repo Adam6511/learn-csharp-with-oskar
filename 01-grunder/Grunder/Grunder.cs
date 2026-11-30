@@ -26,9 +26,15 @@ public static class Ovningar
     public static int StorstAvTva(int a, int b)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        if (a > b)
+        {
+            return a;
+        }
+        {
+            return b;
+        }
+        ;
     }
-
     /// <summary>
     /// UPPGIFT 2
     /// Returnera true om talet är jämnt, annars false.
@@ -41,8 +47,15 @@ public static class Ovningar
     public static bool ArJamnt(int tal)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        if (tal % 2 == 0)
+        {
+            return true;
+        }
+        {
+            return false;
+        }
     }
+
 
     /// <summary>
     /// UPPGIFT 3
@@ -62,7 +75,34 @@ public static class Ovningar
     public static string Betyg(int poang)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        if (poang >= 90 && poang <= 100)
+        {
+            return "A";
+        }
+        else if (poang >= 80 && poang <= 89)
+        {
+            return "B";
+        }
+        else if (poang >= 70 && poang <= 79)
+        {
+            return "C";
+        }
+        else if (poang >= 60 && poang <= 69)
+        {
+            return "D";
+        }
+        else if (poang >= 50 && poang <= 59)
+        {
+            return "E";
+        }
+        else if (poang >= 0 && poang <= 49)
+        {
+            return "F";
+        }
+        else
+        {
+            return "inget betyg";
+        }
     }
 
     // =====================================================================
@@ -79,7 +119,14 @@ public static class Ovningar
     public static int SummaUppTill(int n)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int summa = 0;
+        for (int i = 1; i <=n; i++)
+            {
+            summa += i;
+
+        }
+        return summa;
+
     }
 
     /// <summary>
@@ -93,7 +140,20 @@ public static class Ovningar
     public static int AntalJamnaUppTill(int n)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int summa = 0;
+        for (int i = 1; i <= n; i++)
+        {
+            summa += i;
+        }
+
+
+        if (n % 2 == 0)
+        {
+            summa++;
+        }
+
+    
+        return summa;
     }
 
     /// <summary>
