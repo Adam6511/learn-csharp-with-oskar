@@ -169,13 +169,13 @@ Kursappen. **Tipsen påverkar aldrig rättningen.**
 
 ---
 
-## Tester eller Provkör?
+## Kör programmet först, testerna sedan
 
-| | Provkör | Tester |
+| | ▶ Programmet (Provkör) | 🧪 Testerna |
 |---|---|---|
-| Vem väljer värdena? | Du | Läraren |
-| Svar | Skrivs ut, du bedömer själv | Rätt eller fel |
-| Bäst för | Att förstå och experimentera | Att kontrollera att allt är rätt |
+| Vem väljer värdena? | Exemplen i README, och du under *Prova själv* | Läraren |
+| Vad ser du? | *Ditt svar* bredvid vad det *ska bli* | Rätt eller fel |
+| Bäst för | Att se vad koden gör och förstå den | Att kontrollera alla fall, även kantfallen |
 
-Använd **båda**: provkör medan du jobbar och kör testerna när du tror att
-du är klar. Se [Testkör din kod själv](testkora.md).
+Kör **programmet** efter varje uppgift. Kör **testerna** när programmet visar `RÄTT`.
+Se [Testkör din kod själv](testkora.md).

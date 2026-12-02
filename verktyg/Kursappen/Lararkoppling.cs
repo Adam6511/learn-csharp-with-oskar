@@ -161,7 +161,15 @@ public sealed class Lararkoppling
             totalt = s.Totalt,
             kodtips = s.Kodtips.Count,
             nasta = s.Nasta,
-            ovningar = s.Ovningar.Select(o => new { nr = o.Nr, namn = o.Namn, godkanda = o.Godkanda, totalt = o.Totalt, byggfel = o.Byggfel.Count > 0 }),
+            ovningar = s.Ovningar.Select(o => new
+            {
+                nr = o.Nr,
+                namn = o.Namn,
+                godkanda = o.Godkanda,
+                totalt = o.Totalt,
+                byggfel = o.Byggfel.Count > 0,
+                provkord = o.Provkorning?.Tid,
+            }),
         }, Handelser.Json);
     }
 
