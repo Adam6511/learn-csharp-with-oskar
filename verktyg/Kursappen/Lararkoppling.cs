@@ -155,6 +155,7 @@ public sealed class Lararkoppling
         {
             id = installningar.Id,
             namn = s.Elev,
+            github = installningar.GithubNamn(installningar.Repo),
             dator = Environment.MachineName,
             godkanda = s.Godkanda,
             totalt = s.Totalt,

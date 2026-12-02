@@ -71,7 +71,8 @@ nästan alltid gröna på GitHub också.
         ├── 2. Installerar .NET
         ├── 3. Bygger allt och kör alla tester
         ├── 4. Gör en tabell med resultatet
-        └── 5. Granskar kodstilen och ger tips
+        ├── 5. Granskar kodstilen och ger tips
+        └── 6. Skriver hur många tester som är gröna (läraren ser det)
         │
         ▼
   ✅ eller ❌ visas vid din commit
@@ -88,7 +89,15 @@ Instruktionerna för stegen ligger i filen
    med alla tester, ✅ eller ❌, och en kommentar om vad som är fel.
 
 Du ser också en liten ✓ eller ✗ bredvid din senaste commit på forkens
-startsida.
+startsida. Klickar du på den ser du raden **progression**, t.ex.
+`23/35 01:5/5 02:4/4 …`: hur många tester som är gröna, totalt och per
+övning (`bygg` betyder att övningen inte går att kompilera).
+
+### Vad läraren ser
+Läraren ser **progression**-raden för din senaste push, alltså hur långt du
+har kommit i varje övning, och när du senast pushade. Läraren behöver inte
+ladda ner din kod för det. Därför är det bra att pusha ofta, även när allt
+inte är klart.
 
 ### Om körningen är röd
 Det betyder att **minst ett** test inte gick igenom. Det är helt normalt
