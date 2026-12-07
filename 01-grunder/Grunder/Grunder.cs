@@ -143,13 +143,11 @@ public static class Ovningar
         int summa = 0;
         for (int i = 1; i <= n; i++)
         {
-            summa += i;
-        }
+            if (i % 2 == 0)
+            {
+                summa++;
 
-
-        if (n % 2 == 0)
-        {
-            summa++;
+            }
         }
         return summa;
     }
