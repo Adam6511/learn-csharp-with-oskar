@@ -187,14 +187,16 @@ public static class Ovningar
     /// </summary>
     public static int Summa(int[] tal)
     {
-        // Skriv din kod här
-        int[] haha = new int[8];
-        for (int i = 0; i < 10; i++)
+        // Skriv din kod hä
+        int x = 0;
+        for (int i = 0; i < tal.Length; i++)
         {
-            haha[0] + haha[1] + haha[2] + haha[3]
-        }
-    }
+            x += tal[i];
 
+        }
+
+        return x;
+    }
     /// <summary>
     /// UPPGIFT 8
     /// Returnera det största talet i arrayen.
