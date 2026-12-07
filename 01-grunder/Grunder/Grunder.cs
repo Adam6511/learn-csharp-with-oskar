@@ -193,6 +193,7 @@ public static class Ovningar
         {
             x += tal[i];
 
+           
         }
 
         return x;
