@@ -86,6 +86,8 @@ Visual Studio öppnas med alla övningar. *(VS Code: skriv `code .` i stället.)
 3. **Kör programmet** för övning 01 innan du skriver någon kod: högerklicka på
    `Grunder.Provkor` → **Set as Startup Project** → **▶ Start**. Du ska se en lista
    där varje rad slutar med *(inte gjord än)*. Det betyder att allt fungerar.
+4. Vill du prova egen kod eller anropa dina metoder med egna värden? Använd
+   **[Main](Main)**, se [nedan](#main--kör-din-egen-kod).
 
 ✅ **Du är klar med uppstarten när:** Kursappen visar ditt namn och övningarna,
 och Visual Studio visar projekten i Solution Explorer.
@@ -98,7 +100,7 @@ och Visual Studio visar projekten i Solution Explorer.
 | `git push` ger `403` eller *Permission … denied*, eller Kursappen visar en röd ruta om lärarens repo | Du har klonat lärarens repo i stället för din fork. Ditt arbete finns kvar. Koppla om (byt `DITT-NAMN`):<br>`git remote set-url origin https://github.com/DITT-NAMN/learn-csharp-with-oskar.git`<br>`git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git`<br>`git push -u origin main`<br>Har du ingen fork än: klicka **Fork** på lärarens repo först |
 | `git push` nämner `workflow` och `scope` | Logga in på GitHub igen: `cmdkey /delete:git:https://github.com` och sedan `git push`. Välj inloggning i webbläsaren |
 | Testerna står som *Not Run* i Visual Studio | Windows-skyddet *Smart App Control* stoppar testerna. Visa läraren |
-| ▶ ger felet *class library cannot be started* | Högerklicka på ett `Provkor`-projekt → **Set as Startup Project** |
+| ▶ ger felet *class library cannot be started* | Högerklicka på **Main** eller ett `Provkor`-projekt → **Set as Startup Project** |
 | Kursappen hittar inte lärarpanelen | Klicka på lärarstatusen i Kursappen och skriv in adressen som läraren visar |
 | Annat | Läs [Så jobbar du i kursen](guider/sa-jobbar-du.md#när-något-går-fel), fråga en kompis, räck upp handen |
 
@@ -107,20 +109,40 @@ och Visual Studio visar projekten i Solution Explorer.
 ## Varje lektion
 
 ```
- Starta       Hämta nytt  →  Läs  →  Skriv kod  →  KÖR PROGRAMMET  →  Testa  →  Commit  →  Push
- Kursappen    från läraren   uppgift              (▶, ska visa     (Kursappen  (spara)    (skicka,
-                                                   RÄTT)            visar live)            rättning)
+ Starta       Hämta nytt  →  ┌─▶ Läs  →  Skriv kod  →  KÖR PROGRAMMET  →  Testa  →  Commit + PUSH ─┐
+ Kursappen    från läraren   │   uppgift              (▶, ska visa     (Kursappen  (efter VARJE    │
+                             │                         RÄTT)            visar live)  uppgift)       │
+                             └──────────────────────────── nästa uppgift ◀──────────────────────────┘
 ```
 
 ```powershell
 cd C:\github-repos\learn-csharp-with-oskar
 git pull --no-rebase --no-edit upstream main    # 1. hämta nytt från läraren
 start learn-csharp-with-oskar.sln               # 2. öppna övningarna
-# ... jobba, Kursappen visar dina resultat medan du sparar ...
+# ... jobba med EN uppgift, Kursappen visar dina resultat medan du sparar ...
 git add .                                       # 3. välj alla ändringar
 git commit -m "Löste uppgift 3"                 # 4. spara en version
 git push                                        # 5. skicka in, rättningen startar
+# ... och så igen för nästa uppgift
 ```
+
+> **📤 Pusha efter varje uppgift som blir grön, inte bara i slutet av lektionen.**
+> Läraren ser bara det du har pushat. Gröna tester i Kursappen eller Visual Studio
+> syns inte för läraren förrän du pushar. Pushen är också en säkerhetskopia om datorn
+> krånglar. Kursappen visar en gul ruta när du har något som inte är pushat, och den
+> blir röd efter 20 minuter.
+
+## Main – kör din egen kod
+
+Projektet **[Main](Main)** är din lekplats. Där kan du skriva vilken kod du vill och
+**anropa dina metoder från övningarna**, till exempel `Ovningar.StorstAvTva(3, 8)`.
+Main rättas inte.
+
+- **Kör:** högerklicka på **Main** → **Set as Startup Project** → **▶ Start**, eller
+  `dotnet run --project Main`.
+- **`Main/Program.cs`** är där programmet börjar. Där finns exempel på hur man anropar
+  en metod i en **annan fil** (`MinaMetoder.cs`) och i ett **annat projekt** (`using Grunder;`).
+- Läs mer i [Main/README.md](Main/README.md).
 
 ## Användbara kommandon
 
@@ -154,6 +176,7 @@ något annat, använd **[Uppslagsboken](uppslagsbok.html)**.
 | `dotnet test` | Kör alla tester |
 | `dotnet test --filter "DisplayName~01 ·"` | Kör bara testerna för övning 01 |
 | `dotnet run --project 04-traning/Traning.Provkor` | **Kör programmet** för en övning (här 04). Gör det före testerna |
+| `dotnet run --project Main` | Kör **Main**, din egen kod |
 | `dotnet format 01-grunder/Grunder` | Rätta formatering och kodstil automatiskt |
 
 ### Labbarna

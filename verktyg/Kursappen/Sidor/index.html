@@ -122,6 +122,13 @@
   .gitfel .inre { max-width: 1040px; margin: 0 auto; }
   .gitfel pre { background: var(--kort); border: 1px solid var(--linje); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 8px 0; }
   .gitfel b.rubrik { color: var(--fel); }
+  .pushruta { display: none; margin: 16px 0 14px; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--linje);
+              border-left: 5px solid var(--varn); background: var(--varn-ljus); }
+  .pushruta.varning { border-left-color: var(--fel); background: var(--fel-ljus); }
+  .pushruta .rubrik { font-weight: 700; }
+  .pushruta pre { background: var(--kort); border: 1px solid var(--linje); border-radius: 8px; padding: 8px 12px; margin: 8px 0 4px; overflow-x: auto; }
+  .pushruta .liten { font-size: 13px; color: var(--svag); }
+  .piller.varn .prick { background: var(--varn); }
   .nyversion { position: fixed; inset: auto 0 0 0; background: #6d28d9; color: #fff; text-align: center; padding: 10px; display: none; }
   .borta { position: fixed; inset: auto 0 0 0; background: var(--fel); color: #fff; text-align: center; padding: 10px; display: none; }
   dialog { border: 1px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--text);
@@ -156,6 +163,7 @@
           <span class="piller" id="korstatus"><span class="prick"></span><span>Startar…</span></span>
           <button class="piller" id="lararstatus" title="Inställningar"><span class="prick"></span><span>Lärarpanel</span></button>
           <button class="piller" id="installningsknapp" title="Inställningar">⚙ Inställningar</button>
+          <span class="piller" id="pushpiller" title="Det läraren ser är det du har pushat" hidden><span class="prick"></span><span></span></span>
         </div>
       </div>
       <div class="totalt" id="totalt"></div>
@@ -165,6 +173,7 @@
 </header>
 
 <main class="inre">
+  <div class="pushruta" id="pushruta" role="status"></div>
   <section id="flik-oversikt"><div class="kort tomt">Bygger och testar din kod första gången. Det kan ta en minut…</div></section>
   <section id="flik-tester" hidden></section>
   <section id="flik-tips" hidden></section>
@@ -288,7 +297,9 @@ function korning(o) {
     : `<div class="korning">▶ Programmet kördes ${esc(tid)}: ${resultat}</div>`;
 }
 
+let godkandaNu = null;
 function ritaStatus(d) {
+  godkandaNu = d.godkanda;
   $("titel").textContent = `Min progression – ${d.elev}`;
   document.title = d.totalt ? `${procent(d.godkanda, d.totalt)} % – Kursappen` : "Kursappen";
   satt($("korstatus"), d.kor ? "kor" : "live", d.kor ? d.korText + "…" : `Live · uppdaterad ${d.tid || "–"}`);
@@ -471,7 +482,8 @@ async function start() {
   kalla.addEventListener("korning", (e) => { const k = JSON.parse(e.data); satt($("korstatus"), "kor", k.text + "…"); });
   kalla.addEventListener("larare", (e) => ritaLarare(JSON.parse(e.data)));
   kalla.addEventListener("quiz", (e) => ritaQuiz(JSON.parse(e.data)));
-  kalla.onopen = () => { $("borta").style.display = "none"; kollaVersion(); kollaGit(); };
+  kalla.addEventListener("status", () => kollaPush());
+  kalla.onopen = () => { $("borta").style.display = "none"; kollaVersion(); kollaGit(); kollaPush(); };
   kalla.onerror = () => ($("borta").style.display = "block");
 }
 const startflik = location.hash.slice(1);
@@ -490,6 +502,7 @@ setInterval(kollaVersion, 60000);
 async function kollaGit() {
   let g;
   try { g = await (await fetch("/api/git")).json(); } catch { return; }
+  gitLage = g;
   const ruta = $("gitfel");
   const lagg = "git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git";
   if (g.originFel) {
@@ -514,6 +527,43 @@ git push -u origin main</pre>
   }
 }
 setInterval(kollaGit, 20000);
+
+// Påminn eleven att pusha. Läraren och autorättningen ser bara det som är pushat.
+let gitLage = null;
+let godkandaVidPush = null;   // antal gröna tester när allt senast var pushat (eller när appen startade)
+async function kollaPush() {
+  let p;
+  try { p = await (await fetch("/api/push")).json(); } catch { return; }
+  if (godkandaVidPush == null && godkandaNu != null) godkandaVidPush = godkandaNu;
+  const ruta = $("pushruta"), piller = $("pushpiller");
+  if (!p.kanKolla || gitLage?.originFel) { ruta.style.display = "none"; piller.hidden = true; return; }
+  piller.hidden = false;
+  if (p.niva === "ok") {
+    godkandaVidPush = godkandaNu;
+    satt(piller, "ok", "Allt är pushat" + (p.senastePush ? ` · ${p.senastePush}` : ""));
+    ruta.style.display = "none";
+    return;
+  }
+  const delar = [];
+  if (p.andradeFiler) delar.push(`${p.andradeFiler} ${p.andradeFiler === 1 ? "ändrad fil som inte är committad" : "ändrade filer som inte är committade"}`);
+  if (p.ejPushade) delar.push(`${p.ejPushade} ${p.ejPushade === 1 ? "commit som inte är pushad" : "commits som inte är pushade"}`);
+  satt(piller, "varn", delar.length ? `Inte pushat: ${p.andradeFiler + p.ejPushade}` : "Inte pushat");
+  const nyaGrona = godkandaVidPush != null && godkandaNu > godkandaVidPush ? godkandaNu - godkandaVidPush : 0;
+  const rubrik = nyaGrona
+    ? `🎉 ${nyaGrona} ${nyaGrona === 1 ? "nytt grönt test" : "nya gröna tester"}! Pusha så att läraren ser dem.`
+    : p.niva === "varning"
+      ? `⏰ Du har inte pushat på ${p.minuterOpushat} minuter. Läraren ser inte det du har gjort sedan dess.`
+      : "📤 Läraren ser bara det du har pushat.";
+  const kommandon = (p.andradeFiler ? `git add .\ngit commit -m "Löste uppgift …"\n` : "") + "git push";
+  ruta.className = "pushruta" + (p.niva === "varning" || nyaGrona ? " varning" : "");
+  ruta.innerHTML = `<div class="rubrik">${esc(rubrik)}</div>
+    <div>Du har ${esc(delar.join(" och "))}. <b>Pusha efter varje uppgift som blir grön</b>, och alltid innan lektionen slutar.</div>
+    <pre>${esc(kommandon)}</pre>
+    <div class="liten">Senaste push från den här datorn: ${esc(p.senastePush ?? "ingen än")}.
+      När du har pushat försvinner rutan inom några sekunder.</div>`;
+  ruta.style.display = "block";
+}
+setInterval(kollaPush, 15000);
 </script>
 </body>
 </html>
