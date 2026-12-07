@@ -120,8 +120,8 @@ public static class Ovningar
     {
         // Skriv din kod här
         int summa = 0;
-        for (int i = 1; i <=n; i++)
-            {
+        for (int i = 1; i <= n; i++)
+        {
             summa += i;
 
         }
@@ -151,8 +151,6 @@ public static class Ovningar
         {
             summa++;
         }
-
-    
         return summa;
     }
 
@@ -167,7 +165,13 @@ public static class Ovningar
     public static int[] Gangertabell(int tal)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int[] tabell = new int[10];
+        for (int i = 0; i < 10; i++)
+        {
+            tabell[i] = tal * (i + 1);
+        }
+
+        return tabell;
     }
 
     // =====================================================================
@@ -184,7 +188,11 @@ public static class Ovningar
     public static int Summa(int[] tal)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int[] haha = new int[8];
+        for (int i = 0; i < 10; i++)
+        {
+            haha[0] + haha[1] + haha[2] + haha[3]
+        }
     }
 
     /// <summary>
